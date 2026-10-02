@@ -116,3 +116,7 @@ Use a distinct collection name for each included level. Names must start with a 
 A vector declaration does not create embeddings. When the imported ScreenJSON already has an embedding under `analysis.embeddings` for a scene, element, or character, the importer checks the first embedding for that level's configured model. If its values match the declared dimensions, it stores those values in the database's native vector field and keeps the embedding metadata and position in the record envelope so the original ScreenJSON can be reconstructed. Other embeddings remain in the analysis data. A vector record without a matching native embedding is still imported; vector databases use a zero vector marked as non-native so the original ScreenJSON data remains intact.
 
 A layout is part of the database record format: use the same layout settings when importing documents into the same database. Collection names and split points are configurable, so applications can choose a layout that fits their query patterns without changing the source JSON document.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

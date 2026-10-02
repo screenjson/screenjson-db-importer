@@ -37,6 +37,7 @@ type candidate struct{ source, sum string }
 // Options configures one offline import run.
 type Options struct {
 	ConfigFile  string
+	Sets        []string
 	Source      string
 	Workers     int
 	Manifest    string
@@ -64,7 +65,7 @@ func Run(ctx context.Context, o Options) error {
 	if errOut == nil {
 		errOut = os.Stderr
 	}
-	cfg, err := config.Load(config.Options{File: cfgFile})
+	cfg, err := config.Load(config.Options{File: cfgFile, Flags: o.Sets})
 	if err != nil {
 		return fmt.Errorf("load server config: %w", err)
 	}
